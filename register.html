@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Регистрация — Dragon Stadium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #2b0b46 0%, #b70050 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        a { text-decoration: none; color: #fff; transition: 0.3s; }
+        a:hover { opacity: 0.7; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin: 20px 0 15px 0;
+            text-align: center;
+        }
+
+        .reg-subtitle {
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #dcdcdc;
+        }
+
+        .register-wrapper {
+            display: flex;
+            gap: 30px;
+            align-items: stretch;
+            margin-bottom: 40px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .register-form {
+            flex: 1;
+            background-color: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .form-input:focus {
+            outline: 2px solid #b70050;
+        }
+
+        select.form-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #b70050;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #b70050;
+            color: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-primary:active {
+            background-color: #900040;
+        }
+
+        .bonus-side {
+            flex: 0 0 260px;
+            background-color: rgba(0,0,0,0.3);
+            padding: 25px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .bonus-side .bonus-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .bonus-side h3 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .bonus-side p {
+            font-size: 14px;
+            color: #dcdcdc;
+            line-height: 1.5;
+        }
+
+        .footer-line {
+            height: 1px;
+            background-color: rgba(255,255,255,0.3);
+            margin: 30px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 30px;
+        }
+
+        .contacts, .socials {
+            font-size: 14px;
+        }
+        .contacts p {
+            margin-bottom: 5px;
+        }
+
+        .footer-center {
+            font-size: 11px;
+            color: #dcdcdc;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 22px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .success-message {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            header { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .page-title { font-size: 28px; }
+            .reg-subtitle { font-size: 14px; margin-bottom: 20px; }
+            .register-wrapper { flex-direction: column; gap: 20px; }
+            .bonus-side { flex: unset; width: 100%; }
+            .form-row { flex-direction: column; gap: 0; }
+            .register-form { padding: 20px; }
+            .footer-content { flex-direction: column; align-items: center; text-align: center; }
+            .socials { align-items: center; }
+            .logo { font-size: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .page-title { font-size: 24px; }
+            .bonus-side { padding: 18px; }
+            .bonus-side .bonus-icon { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">Dragon Stadium</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="addresses.html">Адреса</a></li>
+                    <li><a href="register.html" style="border-bottom: 2px solid #fff; padding-bottom: 2px;">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section>
+            <h1 class="page-title">Регистрация</h1>
+            <p class="reg-subtitle">Пройдите регистрацию на сайте, чтобы получить бесплатный час игры!</p>
+            
+            <div class="register-wrapper">
+                <div class="register-form">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" class="form-input" placeholder="Введите ваше имя" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-input" placeholder="example@mail.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="+7 (999) 999-99-99" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="club">Выберите клуб</label>
+                            <select id="club" class="form-input">
+                                <option value="">— Выберите филиал —</option>
+                                <option value="oktyabrya87">Пр. Октября, 87</option>
+                                <option value="gafuri15">Гафури, 15/1</option>
+                                <option value="oktyabrya37">Пр. Октября, 37</option>
+                                <option value="gagarina44">Гагарина, 44</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agree" required>
+                            <label for="agree">Я согласен на обработку персональных данных</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Зарегистрироваться</button>
+                        <div id="successMessage" class="success-message">✅ Спасибо! Бесплатный час ждёт вас в клубе!</div>
+                    </form>
+                </div>
+
+                <div class="bonus-side">
+                    <div class="bonus-icon">🎮</div>
+                    <h3>Бесплатный час</h3>
+                    <p>Зарегистрируйся сейчас и получи <strong>1 час игры бесплатно</strong> в любом клубе Dragon Stadium!</p>
+                    <div class="bonus-icon" style="font-size: 40px; margin-top: 15px;">⏰</div>
+                    <p style="font-size: 13px; margin-top: 10px;">Акция действует только для новых посетителей.</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+        </section>
+
+        <div class="footer-line"></div>
+        <footer class="footer-content">
+            <div class="contacts">
+                <p>crolik125@gmail.com</p>
+                <p>+7 (123) 148-82-28</p>
+            </div>
+            <div class="footer-center">
+                <p>© 2026 DragonStadium. Все права защищены.</p>
+            </div>
+            <div class="socials">
+                <a href="#">Telegram</a>
+                <a href="#">VKontakte</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const club = document.getElementById('club').value;
+            const agree = document.getElementById('agree').checked;
+            
+            if (!name || !email || !phone || !club || !agree) {
+                alert('Пожалуйста, заполните все поля и согласитесь с обработкой данных');
+                return;
+            }
+            
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            this.reset();
+            
+            setTimeout(function() {
+                successMsg.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

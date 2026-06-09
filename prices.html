@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Цены — Dragon Stadium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #2b0b46 0%, #b70050 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        a { text-decoration: none; color: #fff; transition: 0.3s; }
+        a:hover { opacity: 0.7; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin: 20px 0 30px 0;
+            text-align: center;
+        }
+
+        .prices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .price-card {
+            background-color: #000;
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .price-card:active {
+            transform: scale(0.98);
+        }
+
+        .price-card h3 {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .price-card .price-tag {
+            font-size: 32px;
+            font-weight: 900;
+            color: #b70050;
+            margin: 15px 0;
+        }
+
+        .price-card ul {
+            text-align: left;
+            font-size: 13px;
+            line-height: 1.7;
+            padding: 0 10px;
+        }
+        
+        .price-card ul li::before {
+            content: "✓ ";
+            color: #b70050;
+            font-weight: 900;
+        }
+
+        .price-card .btn-order {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #b70050;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            max-width: 200px;
+        }
+        .price-card .btn-order:hover {
+            background-color: #900040;
+            opacity: 1;
+        }
+
+        .footer-line {
+            height: 1px;
+            background-color: rgba(255,255,255,0.3);
+            margin: 30px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 30px;
+        }
+
+        .contacts, .socials {
+            font-size: 14px;
+        }
+        .contacts p {
+            margin-bottom: 5px;
+        }
+
+        .footer-center {
+            font-size: 11px;
+            color: #dcdcdc;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 22px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            header { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .page-title { font-size: 28px; margin: 15px 0 20px; }
+            .prices-grid { gap: 16px; }
+            .price-card { padding: 18px; }
+            .price-card h3 { font-size: 20px; }
+            .price-card .price-tag { font-size: 28px; }
+            .footer-content { flex-direction: column; align-items: center; text-align: center; }
+            .socials { align-items: center; }
+            .logo { font-size: 24px; }
+            .btn-order { width: 100%; max-width: none; }
+        }
+
+        @media (max-width: 480px) {
+            .page-title { font-size: 24px; }
+            .price-card ul li { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">Dragon Stadium</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="prices.html" style="border-bottom: 2px solid #fff; padding-bottom: 2px;">Цены</a></li>
+                    <li><a href="addresses.html">Адреса</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section>
+            <h1 class="page-title">Наши тарифы</h1>
+            
+            <div class="prices-grid">
+                <div class="price-card">
+                    <h3>Эконом</h3>
+                    <div class="price-tag">100 ₽/час</div>
+                    <ul>
+                        <li>Общий зал</li>
+                        <li>Монитор 240 Hz</li>
+                        <li>ПК: i7 + RTX 4060Ti</li>
+                        <li>Доступ к играм</li>
+                    </ul>
+                    <a href="register.html" class="btn-order">Забронировать</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Стандарт</h3>
+                    <div class="price-tag">250 ₽/час</div>
+                    <ul>
+                        <li>DUO Rooms</li>
+                        <li>Монитор 240 Hz</li>
+                        <li>ПК: i7-14700KF + RTX 4060Ti</li>
+                        <li>32 GB ОЗУ</li>
+                    </ul>
+                    <a href="register.html" class="btn-order">Забронировать</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Премиум</h3>
+                    <div class="price-tag">400 ₽/час</div>
+                    <ul>
+                        <li>BOOTCAMP</li>
+                        <li>Монитор 240 Hz</li>
+                        <li>ПК: i7-14700KF + RTX 5060Ti</li>
+                        <li>Премиум кресло</li>
+                    </ul>
+                    <a href="register.html" class="btn-order">Забронировать</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>PlayStation</h3>
+                    <div class="price-tag">600 ₽/час</div>
+                    <ul>
+                        <li>PSS Slim</li>
+                        <li>Экран 78 дюймов</li>
+                        <li>2 Джойстика</li>
+                        <li>Игровая приставка</li>
+                    </ul>
+                    <a href="register.html" class="btn-order">Забронировать</a>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+        </section>
+
+        <div class="footer-line"></div>
+        <footer class="footer-content">
+            <div class="contacts">
+                <p>crolik125@gmail.com</p>
+                <p>+7 (123) 148-82-28</p>
+            </div>
+            <div class="footer-center">
+                <p>© 2026 DragonStadium. Все права защищены.</p>
+            </div>
+            <div class="socials">
+                <a href="#">Telegram</a>
+                <a href="#">VKontakte</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

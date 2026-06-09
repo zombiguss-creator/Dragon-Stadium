@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Адреса — Dragon Stadium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #2b0b46 0%, #b70050 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        a { text-decoration: none; color: #fff; transition: 0.3s; }
+        a:hover { opacity: 0.7; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin: 20px 0 30px 0;
+            text-align: center;
+        }
+
+        .addresses-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .address-card {
+            background-color: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+            padding: 18px 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .address-card .time {
+            font-weight: 700;
+            font-size: 15px;
+            color: #dcdcdc;
+            min-width: 110px;
+        }
+
+        .address-card .location {
+            font-size: 17px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .address-card .status {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status.open { background-color: #4caf50; color: #fff; }
+        .status.soon { background-color: #ff9800; color: #fff; }
+
+        .map-section {
+            margin-bottom: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer-line {
+            height: 1px;
+            background-color: rgba(255,255,255,0.3);
+            margin: 30px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 30px;
+        }
+
+        .contacts, .socials {
+            font-size: 14px;
+        }
+        .contacts p {
+            margin-bottom: 5px;
+        }
+
+        .footer-center {
+            font-size: 11px;
+            color: #dcdcdc;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 22px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        .back-link:hover { background-color: rgba(0,0,0,0.8); }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            header { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .page-title { font-size: 28px; margin: 15px 0 20px; }
+            .address-card { flex-direction: column; text-align: center; align-items: stretch; }
+            .address-card .time { min-width: auto; text-align: center; }
+            .address-card .location { text-align: center; }
+            .address-card .status { align-self: center; }
+            .footer-content { flex-direction: column; align-items: center; text-align: center; }
+            .socials { align-items: center; }
+            .map-placeholder { height: 200px; font-size: 14px; }
+            .logo { font-size: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .page-title { font-size: 24px; }
+            .address-card { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">Dragon Stadium</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="addresses.html" style="border-bottom: 2px solid #fff; padding-bottom: 2px;">Адреса</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section>
+            <h1 class="page-title">Наши адреса</h1>
+            <div class="addresses-list">
+                <div class="address-card">
+                    <div class="time">08:00 - 00:00</div>
+                    <div class="location">Пр. Октября, 87</div>
+                    <span class="status open">Открыто</span>
+                </div>
+                <div class="address-card">
+                    <div class="time">Круглосуточно</div>
+                    <div class="location">Гафури, 15/1</div>
+                    <span class="status open">Открыто</span>
+                </div>
+                <div class="address-card">
+                    <div class="time">08:00 - 00:00</div>
+                    <div class="location">Пр. Октября, 37</div>
+                    <span class="status soon">Скоро</span>
+                </div>
+                <div class="address-card">
+                    <div class="time">Круглосуточно</div>
+                    <div class="location">Гагарина, 44</div>
+                    <span class="status open">Открыто</span>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <div class="map-placeholder">
+                    🗺️ Здесь будет карта (Яндекс.Карты / 2ГИС)
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+        </section>
+
+        <div class="footer-line"></div>
+        <footer class="footer-content">
+            <div class="contacts">
+                <p>crolik125@gmail.com</p>
+                <p>+7 (123) 148-82-28</p>
+            </div>
+            <div class="footer-center">
+                <p>© 2026 DragonStadium. Все права защищены.</p>
+            </div>
+            <div class="socials">
+                <a href="#">Telegram</a>
+                <a href="#">VKontakte</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

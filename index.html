@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dragon Stadium - Сеть компьютерных клубов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #2b0b46 0%, #b70050 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+        a { text-decoration: none; color: #fff; transition: 0.3s; }
+        a:hover { opacity: 0.7; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .hero {
+            padding: 30px 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #dcdcdc;
+            max-width: 700px;
+            margin-bottom: 15px;
+        }
+
+        .hero .subtitle {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #000;
+            color: #fff;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background-color: #222;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 40px 0 25px 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #000;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .card .room-info {
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .card ul li {
+            margin-bottom: 4px;
+        }
+
+        .address-list {
+            margin-bottom: 40px;
+        }
+
+        .address-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .address-item:last-child {
+            border-bottom: none;
+        }
+
+        .address-time {
+            width: 140px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .address-loc {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            max-width: 400px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: 2px solid #fff;
+        }
+
+        .footer-line {
+            height: 1px;
+            background-color: rgba(255,255,255,0.3);
+            margin: 30px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 30px;
+        }
+
+        .contacts, .socials {
+            font-size: 14px;
+        }
+        .contacts p {
+            margin-bottom: 5px;
+        }
+
+        .footer-center {
+            font-size: 11px;
+            color: #dcdcdc;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (max-width: 1000px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            header { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .hero h1 { font-size: 28px; }
+            .hero .subtitle { font-size: 20px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 26px; text-align: center; }
+            .address-item { flex-direction: column; align-items: flex-start; }
+            .address-time { width: auto; }
+            .footer-content { flex-direction: column; align-items: center; text-align: center; }
+            .socials { align-items: center; }
+            .logo { font-size: 24px; }
+            .btn-primary { width: 100%; text-align: center; }
+            .form-group { max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 24px; }
+            .card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">Dragon Stadium</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="addresses.html">Адреса</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Сеть компьютерных клубов №1 в Уфе.</h1>
+            <p>В нашем клубе вы окунетесь в уютную и приятную атмосферу и сможете поиграть в самые популярные игры.</p>
+            <div class="subtitle">Круглосуточно</div>
+            <a href="register.html" class="btn-primary">Зарегистрироваться</a>
+        </section>
+
+        <section>
+            <h2 class="section-title">Конфигурация клуба</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>DUO Rooms</h3>
+                    <div class="room-info">3 комнаты по 2 компьютера</div>
+                    <ul>
+                        <li>Процессор - Intel Core i7-14700KF</li>
+                        <li>Оперативная память - 32 Gb</li>
+                        <li>Видеокарта - Nvidia GeForce RTX 4060Ti</li>
+                        <li>Монитор - 240 GHz</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>PlayStation</h3>
+                    <div class="room-info">2 Комнаты с PSS Slim</div>
+                    <ul>
+                        <li>Экран 78 дюймов</li>
+                        <li>Джойстики - 2 Шт</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Общий зал</h3>
+                    <div class="room-info">11 компьютеров</div>
+                    <ul>
+                        <li>Процессор - Intel Core i7-12700KF</li>
+                        <li>Оперативная память - 32 Gb</li>
+                        <li>Видеокарта - Nvidia GeForce RTX 4060Ti</li>
+                        <li>Монитор - 240 GHz</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>BOOTCAMP</h3>
+                    <div class="room-info">10 компьютеров</div>
+                    <ul>
+                        <li>Процессор - Intel Core i7-14700KF</li>
+                        <li>Оперативная память - 32 Gb</li>
+                        <li>Видеокарта - Nvidia GeForce RTX 5060Ti</li>
+                        <li>Монитор - 240 GHz</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Адреса</h2>
+            <div class="address-list">
+                <div class="address-item">
+                    <div class="address-time">08:00 - 00:00</div>
+                    <div class="address-loc">Пр. Октября, 87</div>
+                </div>
+                <div class="address-item">
+                    <div class="address-time">Круглосуточно</div>
+                    <div class="address-loc">Гафури, 15/1</div>
+                </div>
+                <div class="address-item">
+                    <div class="address-time">08:00 - 00:00</div>
+                    <div class="address-loc">Пр. Октября, 37</div>
+                </div>
+                <div class="address-item">
+                    <div class="address-time">Круглосуточно</div>
+                    <div class="address-loc">Гагарина, 44</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Регистрация</h2>
+            <p class="reg-desc">Пройдите регистрацию на сайте чтобы получить бесплатный час</p>
+            <form>
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Ваш Email">
+                </div>
+                <button type="submit" class="btn-primary">Зарегистрироваться</button>
+            </form>
+        </section>
+
+        <div class="footer-line"></div>
+        <footer class="footer-content">
+            <div class="contacts">
+                <p>crolik125@gmail.com</p>
+                <p>+7 (123) 148-82-28</p>
+            </div>
+            <div class="footer-center">
+                <p>© 2026 DragonStadium. Все права защищены.</p>
+            </div>
+            <div class="socials">
+                <a href="#">Telegram</a>
+                <a href="#">VKontakte</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
